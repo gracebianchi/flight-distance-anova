@@ -1,0 +1,505 @@
+---
+title: 'Analyzing the Effects of Design and Added Mass on Paper Airplane Flight Performance'
+subtitle: "PSTAT122: Design and Analysis of Experiments" 
+
+author:
+  - name: "Winter 2026"
+   # affiliations:
+    #  - name: "Fall 2025"
+affiliation-title: "Quarter"
+format: 
+ pdf:
+    code-fold: true
+    code-line-numbers: true
+    code-copy: true
+    code-tools: true
+    self-contained: true
+    toc: false
+    toc-location: left
+    number-sections: true
+    geometry: margin=0.2in
+
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message =  FALSE)
+knitr::opts_chunk$set(warning =  FALSE)
+knitr::opts_chunk$set(error =  FALSE)
+
+```
+
+
+
+:::callout
+<div style="text-align: center">
+<span style="color: blue;"> **STUDENT NAME **</span> 
+</div>
+- Grace Bianchi   (gbianchi)
+- Maya Trieu    (mayatrieu)
+- Chloe Lo Papa    (clopapa)
+:::
+
+
+# Introduction
+
+Through this experiment, we aim to observe if and how additional mass and design choices influence the distance a paper airplane travels. In particular, we want to test the main effects of design and the addition of a paperclip on the nose of the plane, as well as the effect of their interaction. The main effects will allow us to determine whether design and the addition of the paperclip on the nose of each plane, simulating additional targeted mass, influence flight performance, while their interactions will illustrate whether the effect of one factor depends on the level of the other factor. 
+
+Flight performance of aircrafts has been shown to be influenced by various physical characteristics. Weight is a significant factor as it influences performance in takeoff speed, range, landing speed, and can contribute to an unbalance on the aircraft, leading many aircraft manufacturers to make aircrafts as lightweight as possible. Furthermore, design has been a pivotal contributor to the development of the aircraft due to the emphasis on reducing drag, resistance to a body’s movement through air. Today, this is achieved with streamlined and curvilinear appearances we see now in aircrafts after being designed in the 1930s. 
+
+Paper airplanes provide a simple and accessible model for studying fundamental flight mechanics because their behavior reflects basic aerodynamic principles. Additionally, lightweight aircraft are sensitive to small changes in mass, making them ideal for examining how added weight affects flight distance, to replicate the impact on an actual aircraft. We propose that the design and addition of the paperclip to the paper airplanes will have a prominent effect on the flight of the paper airplanes. This claim is supported by the research done about the considerations of weight and design on an aircraft’s drag and lightweightness. Due to the integration of these considerations in the production of modern aircrafts, we are able to model their impact on a larger scale and expect to see differences amongst the paper airplanes being tested.
+
+Null Hypothesis ($H_0$): Airplane design and weight modification do not affect flight distance.
+
+Alternative Hypothesis ($H_1$): At least one level of airplane design and/or weight modification affects flight distance. 
+  
+
+# Experimental Design
+
+Our experiment utilizes a 2 x 4 factorial treatment structure with replication to evaluate how airplane design and added mass affect flight distance. We utilized this design as our research question requires an evaluation of the main effects of design and the addition of a paperclip, as well as the interaction between the added mass and design and its effect on the airplane’s flight. A factorial design supported our ability to observe and to determine whether the effects of mass and design were interdependent. 
+
+The two factors of interest were paperclip condition (with or without a paperclip) and plane design (Designs A, B, C, and D). Each replicate consisted of a newly constructed paper airplane to ensure flight consistency. The four factor levels for design (A, B, C, and D) were chosen to capture the ranges and variability of design that airplanes could potentially encompass.   
+
+  - Factor A: Weight Modification (2 levels: without paperclip, with paperclip)
+  
+  - Factor B: Airplane Design (4 levels: A, B, C, D)
+  
+    - A: The Water Plane
+    
+    - B: The Basic Dart
+    
+    - C: The Raven
+    
+    - D: The Tail Spin
+  
+Both mass and paper airplane design were fixed factors in our experiment as the levels were intentionally chosen as the factors of interest and the conclusions are representative of only these options. An image of all four plane designs together is shown below and the folding process for each plane is displayed in the Appendix. 
+
+All Airplane Designs Together
+
+![](All Airplanes.png)
+
+Fixed vs. Random Factors:
+
+  - Airplane Design (Fixed): The four designs were intentionally selected to represent distinct structural configurations.
+  
+  - Weight Modification (Fixed): The study specifically examines the effect of adding a small point mass to the nose of the airplane. 
+
+Our choice of factors resulted in 8 treatment combinations (2 weight levels x 4 designs): With Paper Clip & Design A, With Paper Clip & Design B, With Paper Clip & Design C, With Paper Clip & Design D, Without Paper Clip & Design A, Without Paper Clip & Design B, Without Paper Clip & Design C, and Without Paper Clip & Design D.
+
+**Measurement:**
+
+We measured the paper airplanes’ flight performance by measuring the distance the paper airplane had traveled along an inside hallway. The distance was measured in inches, using a standardized Apple iPhone measuring application that was available on all of our group members’ devices to maintain consistency. We measured the distance by selecting the same starting point and measuring the distance to the nose of each of the planes thrown. Each variation of the plane had 8 replicates of it and was thrown separately using medium force.
+
+There were 64 total throws with 8 airplanes representing each treatment combination. Each of the 64 trials was treated as an independent experimental unit assigned a treatment combination in randomized order to reduce potential bias and mitigate thrower fatigue effects. The order they were thrown was assigned randomly using the R code in the appendix prior to the execution of the trials. The order and output can be seen in Section 3 (Data Collection).
+
+**Replication:**
+
+Each of the 8 treatment combinations was replicated 8 times, resulting in a total sample size of N = 64 observations (8 replicates x 4 designs x 2 weight conditions). This provides 8 observations per treatment, which falls within the recommended range of 5-10 observations per treatment and provides sufficient degrees of freedom for the estimation of experimental error. 
+
+**Blocking:**
+
+Blocking was not used because all trials were conducted indoors under consistent environmental conditions with no wind, making the external factors due to the environment negligible. Furthermore, we did not block the trials by the thrower of the planes as each of us had thrown an equal amount of planes and used a similar motion and power within the span of an hour, leading us to conclude that the thrower in our experiment would not contribute to large expected variations.
+
+
+# Data Collection
+
+This experiment was conducted on Saturday, February 21, 2025 at around 10AM on the second floor of the UCSB Library. After looking at various areas in the library, we found an empty section with minimal obstructions and a clear hallway path for us to conduct our throws. 
+
+We gathered the materials for our experiment by using the library printer paper, US Letter sized, for all of our planes and purchased a pack of paper clips from the Arbor Store to place on each of our planes with the factor paper clip on. All airplanes were constructed during a single session using the same type of paper to ensure consistent material properties and construction conditions. Constructing the airplanes at the same time helped reduce variability due to changes in paper condition or folding technique over time. A total of 64 airplanes were built, representing four designs and two weight conditions.
+
+The order of throws was randomized using a predetermined randomized sequence generated in R. Randomization helped reduce potential bias and distribute variability in throwing force and fatigue effects across treatment conditions. We threw the planes in alternate order between our three group members based on the randomized sequence of throws to minimize bias. The order of throws is shown in Table 1.
+
+All flight trials were conducted indoors in a wide hallway to minimize environmental variability such as wind or air currents. This controlled setting helped reduce nuisance variables that could influence flight distance. Each airplane was launched using a consistent throwing motion consisting of an elbow extension and wrist flick. 
+
+Each trial was assessed one by one to ensure accuracy within the measurements. We had each group member stand at the entry of the hallway and throw the plane so we could have a defined starting point based on the line of the carpet present in the doorway. After throwing, we measured the distance using our measuring app and entered the distance into a spreadsheet we had created to document the measurements, repeating the process until all trials were completed.
+
+
+```{r, echo = F}
+library(readxl)
+library(kableExtra)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+
+```{r, echo = F}
+planes <- c("A1_with", "A2_with", "A3_with", "A4_with", "A5_with", "A6_with",
+            "A7_with", "A8_with", "A1_without", "A2_without", "A3_without",
+            "A4_without", 'A5_without', 'A6_without', 'A7_without', 'A8_without',
+            'B1_with', 'B2_with', 'B3_with', 'B4_with', 'B5_with', 'B6_with',
+            'B7_with', 'B8_with', 'B1_without', 'B2_without', 'B3_without',
+            'B4_without', 'B5_without', 'B6_without', 'B7_without', 'B8_without',
+            'C1_with', 'C2_with', 'C3_with', 'C4_with', 'C5_with', 'C6_with',
+            'C7_with', 'C8_with', 'C1_without', 'C2_without', 'C3_without',
+            'C4_without', 'C5_without', 'C6_without', 'C7_without', 'C8_without',
+            'D1_with', 'D2_with', 'D3_with', 'D4_with', 'D5_with', 'D6_with',
+            'D7_with', 'D8_with', 'D1_without', 'D2_without', 'D3_without',
+            'D4_without', 'D5_without', 'D6_without', 'D7_without', 'D8_without')
+
+set.seed(123)
+ordered_throws <- sample(planes)
+
+run_sheet <- data.frame(
+  Trial = 1:length(ordered_throws),
+  Plane = ordered_throws
+)
+
+run_mat <- matrix(
+  paste0(run_sheet$Trial, ": ", run_sheet$Plane),
+  ncol = 4,
+  byrow = TRUE
+)
+
+kable(run_mat, caption = "Randomized Throw Order") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**Potential Challenges/Inconsistencies**
+
+As each paper airplane model is crafted 16 times, there is a possibility that the quality of each of these paper airplanes varies within the group. In addition, an individual's inability to replicate the same throwing movement perfectly could lead to issues in the congruence of throws. One challenge faced was maintaining a consistent throwing force through our replications. Furthermore, the use of the Apple Iphone’s measurement app could affect the exact measurements of flight distance as it is a software app and could have errors. While it provided easy data collection, the augmented reality technology introduces measurement bias compared to a physical tape measure, however we attempted to mitigate this by ensuring consistent lighting and the same start point for all throws.
+
+**Data Presentation**
+
+Table of collected data of flight distances and summary statistics by treatment are provided below:
+
+```{r, echo = F}
+plane_data<- read_excel("Pstat_122_Final_Data.xlsx")
+plane_data$Design <- as.factor(plane_data$Design)
+plane_data$Paperclip <- as.factor(plane_data$Paperclip)
+
+raw_table <- plane_data %>%
+  mutate(Treatment = paste(Design, Paperclip, sep = "_")) %>%
+  group_by(Treatment) %>%
+  summarise(Distance = list(Distance), .groups = "drop") %>%
+  unnest_wider(Distance, names_sep = "_")
+
+kable(raw_table,
+      caption = "Flight Distance Measurements by Treatment") %>%
+  kable_styling(full_width = FALSE)
+
+plane_data %>%
+  group_by(Design, Paperclip) %>%
+  summarise(
+    n = n(),
+    mean = mean(Distance),
+    sd = sd(Distance),
+    .groups = "drop"
+  ) %>%
+  kable(caption = "Flight Distance Summary Statistics by Treatment") %>%
+  kable_styling(full_width = FALSE)
+```
+
+
+
+# Analysis
+
+**Hypotheses**
+
+To evaluate the effects of airplane design and added mass on flight distance, we tested the following hypotheses at the $\alpha = 0.05$ level. 
+
+For the design main effect:
+
+  - Null hypothesis: There is no difference in mean distance flown between the paper airplane designs.
+  
+  - Alternative hypothesis: There is a difference in mean distance flown between the paper airplane designs.
+  
+For the mass (paper-clip) main effect:
+
+  - Null hypothesis: There is no difference in mean distance flown between the paper airplanes with and without a paper clip on their nose.
+  
+  - Alternative hypothesis: There is a difference in mean distance flown between the paper airplanes with and without a paper clip on their nose.
+  
+For the interaction effect between design and mass: 
+
+  - Null hypothesis: The effect of an additional mass on the airplane does not depend on the paper airplane design.
+  
+  - Alternative hypothesis: The effect of an additional mass on the airplane does depend on the paper airplane design.
+  
+**Exploratory Data Analysis**
+
+Before formal testing, we examined summary statistics and visualizations to understand the structure of the data.
+
+*Summary Statistics*
+
+```{r, echo=F}
+plane_data$Design <- as.factor(plane_data$Design)
+plane_data$Paperclip <- as.factor(plane_data$Paperclip)
+
+summary(plane_data)
+```
+
+The overall distribution of flight distances ranged from 62 to 335 inches, with a mean of approximately 161 inches. Variability was notably higher in some treatment groups than others, particularly for Design B and Design C with a paperclip, suggesting potential heterogeneity of variance across treatments.
+
+The boxplot below displays the distribution of flight distances by design and paperclip condition. Visual inspection suggests that flight distances varies substantially across designs, and that the effect of the paperclip is inconsistent. The effect of the paperclip improves distance for some designs while having little or a negative effect for others. This pattern hints at a potential interaction between the two factors.
+
+```{r, echo = F}
+ggplot(plane_data, aes(x = Design, y = Distance, fill = Paperclip)) +
+  geom_boxplot() +
+  theme_minimal() + 
+  labs(title = "Flight Distance by Design and Paperclip")
+```
+
+The interaction plot below further supports this observation. The crossing and non-parallel lines indicate the relationship between paperclip condition and flight distance is not consistent across designs, which is characteristic of an interaction effect.
+
+*Interaction Plot of Plane Design and Paperclip Condition on Flight Distance*
+
+```{r, echo = F}
+interaction.plot(plane_data$Design,
+                 plane_data$Paperclip,
+                 plane_data$Distance,
+                 xlab = "Plane Design",
+                 ylab = "Flight Distance",
+                 trace.label="Paperclip")
+```
+
+**Model Fitting and Assumption Checking**
+
+Based on the exploratory analysis, we fit a two-way ANOVA model with design, paperclip condition, and their interaction as predictors of log-transformed flight distance. The model is specified as:
+
+$y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \epsilon_{ijk}$
+
+where $y_{ijk}$ is the log-transformed flight distance for the k-th observation in design i and paperclip condition j, $\mu$ is the overall mean, $\alpha_i$ is the effect of airplane design, $\beta_j$ is the effect of paperclip condition, $(\alpha\beta)_{ij}$ is the interaction effect between the two factors, and $\epsilon_{ijk}$ ~ $N(0, \sigma^2)$ is the random error term. A logarithmic transformation was applied to the response variable to stabilize variance and improve normality of the residuals, as flight distances are strictly positive and right-skewed in nature. The two-way ANOVA was therefore conducted on log(Distance).
+
+To confirm that the assumptions of the model were satisfied, we examined diagnostic plots and conducted formal tests. The residuals vs. fitted values plot showed no clear pattern, supporting the assumption of constant variance. The normal Q-Q plot indicated that the results were approximately normally distributed. These visual assessments were supported by formal tests: the Shapiro-Wilk test was non-significant (p = 0.858), confirming normality of residuals, and Bartlett's test showed no significant differences in variance across treatment groups (p = 0.366). Together, these results confirm that the model assumptions were reasonably satisfied, supporting the validity of proceeding with the two-way ANOVA on the log-transformed response.
+
+```{r, echo = F}
+model_log <- aov(log(Distance) ~ Design * Paperclip, data=plane_data)
+
+res_log <- residuals(model_log)
+fit_log <- fitted(model_log)
+
+plot(fit_log, res_log,
+     xlab = "Fitted values",
+     ylab = "Residuals",
+     main = "Residuals vs Fitted")
+
+qqnorm(res_log)
+qqline(res_log)
+
+shapiro.test(res_log)
+
+bartlett.test(log(Distance) ~ interaction(Design, Paperclip), data=plane_data)
+```
+
+**Two-Way ANOVA Results**
+
+```{r, echo = F}
+model_log <- aov(log(Distance) ~ Design * Paperclip, data=plane_data)
+summary(model_log)
+```
+
+The two-way ANOVA results based on the log-transformed response revealed significant effects of airplane design (p = 3.32e-06), paperclip condition (p = 7.72e-05), and a significant interaction (p = 0.000111), indicating that the impact of the paperclip depends on airplane design. Due to the p-values for each factor, airplane design, paperclip condition (mass), and their interaction being less than our critical value, 0.05, we reject our null hypothesis that the impact of these factors and their interaction on flight performance are not significant. Furthermore, as the p-values are extremely small, the results further support the conclusion that these factors are extremely important when considering flight performance.
+
+
+**Post-Hoc Comparisons**
+
+Given the significant interaction, we conducted Tukey's HSD post-hoc test on the log-transformed model to identify which specific treatment combinations differed significantly from one another.
+
+```{r, echo = F}
+plane_data$Trt <- interaction(plane_data$Design,
+                              plane_data$Paperclip)
+
+model_trt <- aov(log(Distance) ~ Trt, data = plane_data)
+
+TukeyHSD(model_trt)
+
+plot(TukeyHSD(model_trt))
+```
+
+The post-hoc comparisons revealed several significant pairwise differences at the $\alpha$ = 0.05 level. Design B with a paperclip produced significantly greater flight distances than Design A without a paperclip (p < 0.001) and Design C without a paperclip (p < 0.001), representing the largest performance gaps observed. Notably, Design D with a paperclip performed significantly worse than Design B with a paperclip (p < 0.001), highlighting how the same modification can have opposite effects depending on the structural properties of the design. Several other pairwise comparisons were not statistically significant, suggesting that not all designs differ meaningfully from one another. These findings reinforce the conclusion that the interaction between design and added mass is a key driver of flight performance.
+
+# Conclusions
+
+**Discussion** 
+
+The results from our experiment and ANOVA analysis indicate that both design and mass had a significant effect on the flight performance of the paper airplanes. Furthermore, it was concluded that the interaction between mass and design were significant, indicating that the two factors are interdependent. From these results, we support our initial hypothesis that there would be a significant difference between the performance observed from the various designs and masses. This result is reflective of modern day aircraft design and the considerations taken into account when designing and constructing the aircrafts. Due to the integrality of mass and design, aircrafts are constructed to minimize mass and to reduce drag. The importance of these factors and the interaction between these factors allow us to better understand the mechanics of these components on a smaller scale to reflect the decisions made when building aircrafts.
+
+It is notable that Design B with a paperclip produced the greatest flight distances, with an average distance of approximately 224 inches, while Design A without a paperclip produced the shortest average distance (approximately 106 inches). Post-hoc comparisons confirmed that several treatment combinations involving Design B significantly outperformed designs without added mass, while some configurations, such as Design D with a paperclip, performed worse than their unweighted counterparts.
+
+The improvement observed in Design B with a paperclip likely reflects enhanced forward stability and a smoother glide path. Adding mass to the nose shifts the center of gravity forward, which can reduce pitch instability and allow the airplane to maintain lift more effectively. In contrast, the added mass did not improve performance for all designs. For some configurations, additional forward weight may disrupt aerodynamic balance or increase descent rate, reducing overall flight distance.
+
+A logarithmic transformation was applied to the response variable prior to analysis to ensure model assumptions of normality and homogeneity of variance were satisfied. Diagnostic checks confirmed these assumptions were reasonably met, and the transformed analysis produced consistent and significant results across all three hypothesis tests, supporting the robustness of our conclusions.
+
+Overall, the results demonstrate that flight performance depends on the interaction between structural design and weight distribution. While added nose mass can improve stability and distance for certain designs, its effectiveness depends on how the airplane’s structure distributes lift and drag during flight.
+
+
+**Limitations**
+
+Several limitations should be considered when interpreting the results. Although consistent throwing form was attempted, minor variation in throwing force, release angle, and initial velocity was unavoidable. Distance measurements relied on a smartphone measuring application, which may introduce small measurement imprecision, and indoor conditions may not fully represent real-world flight environments.
+
+**Future Improvements**
+
+Future studies could improve experimental precision by using a device to standardize throwing force, release angle, and initial velocity. Testing multiple mass levels and alternative weight placements could provide deeper insight into how weight distribution affects flight performance. Additionally, expanding the range of airplane designs and conducting trials under varied environmental conditions would further strengthen understanding of paper airplane aerodynamics.
+
+# References
+
+“Chapter 10: Weight and Balance.” Chapter 10: Weight and Balance | Federal Aviation Administration, www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance. Accessed 10 Mar. 2026. 
+
+“The Airplane and Streamlined Design.” Airandspace.si.edu, airandspace.si.edu/stories/editorial/airplane-and-streamlined-design. Accessed 10 Mar. 2026
+
+“Fold 'N Fly» Tail Spin Paper Airplane.” Www.foldnfly.com, www.foldnfly.com/37.html#Tail-Spin. Accessed 10 Mar. 2026
+
+# Appendices
+
+## Appendix A: Airplane Folding Procedures and Final Designs
+
+**Airplane A Folding Procedure**
+
+![](Airplane A Folding.png)
+ \newpage
+**Airplane B Folding Procedure**
+
+![](Airplane B Folding.png)
+ \newpage
+**Airplane C Folding Procedure**
+
+![](Airplane C Folding.png)
+\newpage
+**Airplane D Folding Procedure**
+
+![](Airplane D Folding.png)
+\newpage
+**All Airplanes Together**
+
+![](All Airplanes.png)
+ 
+## Appendix B: `R` code.
+ 
+```{r}
+# Loading Libraries
+
+library(readxl)
+library(kableExtra)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+ 
+**Section 3: Data Collection**
+ 
+```{r, echo = F}
+planes <- c("A1_with", "A2_with", "A3_with", "A4_with", "A5_with", "A6_with",
+            "A7_with", "A8_with", "A1_without", "A2_without", "A3_without",
+            "A4_without", 'A5_without', 'A6_without', 'A7_without', 'A8_without',
+            'B1_with', 'B2_with', 'B3_with', 'B4_with', 'B5_with', 'B6_with',
+            'B7_with', 'B8_with', 'B1_without', 'B2_without', 'B3_without',
+            'B4_without', 'B5_without', 'B6_without', 'B7_without', 'B8_without',
+            'C1_with', 'C2_with', 'C3_with', 'C4_with', 'C5_with', 'C6_with',
+            'C7_with', 'C8_with', 'C1_without', 'C2_without', 'C3_without',
+            'C4_without', 'C5_without', 'C6_without', 'C7_without', 'C8_without',
+            'D1_with', 'D2_with', 'D3_with', 'D4_with', 'D5_with', 'D6_with',
+            'D7_with', 'D8_with', 'D1_without', 'D2_without', 'D3_without',
+            'D4_without', 'D5_without', 'D6_without', 'D7_without', 'D8_without')
+
+set.seed(123)
+ordered_throws <- sample(planes)
+
+run_sheet <- data.frame(
+  Trial = 1:length(ordered_throws),
+  Plane = ordered_throws
+)
+
+run_mat <- matrix(
+  paste0(run_sheet$Trial, ": ", run_sheet$Plane),
+  ncol = 4,
+  byrow = TRUE
+)
+
+kable(run_mat, caption = "Randomized Throw Order") %>%
+  kable_styling(full_width = FALSE)
+```
+
+```{r}
+# Reading in Data
+
+plane_data<- read_excel("Pstat_122_Final_Data.xlsx")
+plane_data$Design <- as.factor(plane_data$Design)
+plane_data$Paperclip <- as.factor(plane_data$Paperclip)
+
+# Creating Summary Table
+
+raw_table <- plane_data %>%
+  mutate(Treatment = paste(Design, Paperclip, sep = "_")) %>%
+  group_by(Treatment) %>%
+  summarise(Distance = list(Distance), .groups = "drop") %>%
+  unnest_wider(Distance, names_sep = "_")
+
+kable(raw_table,
+      caption = "Flight Distance Measurements by Treatment") %>%
+  kable_styling(full_width = FALSE)
+
+plane_data %>%
+  group_by(Design, Paperclip) %>%
+  summarise(
+    n = n(),
+    mean = mean(Distance),
+    sd = sd(Distance),
+    .groups = "drop"
+  ) %>%
+  kable(caption = "Flight Distance Summary Statistics by Treatment") %>%
+  kable_styling(full_width = FALSE)
+```
+
+**Section 4: Analysis**
+
+```{r}
+# Summary Statistics
+
+summary(plane_data)
+
+# Boxplot
+
+ggplot(plane_data, aes(x = Design, y = Distance, fill = Paperclip)) +
+  geom_boxplot() +
+  theme_minimal() + 
+  labs(title = "Flight Distance by Design and Paperclip")
+
+# Interaction Plot
+
+interaction.plot(plane_data$Design,
+                 plane_data$Paperclip,
+                 plane_data$Distance,
+                 xlab = "Plane Design",
+                 ylab = "Flight Distance",
+                 trace.label="Paperclip")
+```
+
+```{r}
+# Two-way ANOVA
+
+model_log <- aov(log(Distance) ~ Design * Paperclip, data=plane_data)
+summary(model_log)
+```
+
+```{r}
+# Model Assumptions Validation
+
+res_log <- residuals(model_log)
+fit_log <- fitted(model_log)
+
+plot(fit_log, res_log,
+     xlab = "Fitted values",
+     ylab = "Residuals",
+     main = "Residuals vs Fitted")
+
+qqnorm(res_log)
+qqline(res_log)
+
+shapiro.test(res_log)
+
+bartlett.test(log(Distance) ~ interaction(Design, Paperclip), data=plane_data)
+```
+
+```{r}
+# Post-Hoc Tukey
+
+plane_data$Trt <- interaction(plane_data$Design,
+                              plane_data$Paperclip)
+
+model_trt <- aov(log(Distance) ~ Trt, data = plane_data)
+
+TukeyHSD(model_trt)
+
+plot(TukeyHSD(model_trt))
+```
+
+
+
